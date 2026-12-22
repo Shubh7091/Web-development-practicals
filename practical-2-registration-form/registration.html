@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #e0ecff 0%, #f1f5f9 50%, #e2e8f0 100%);
+            color: #0f172a;
+            min-height: 100vh;
+            padding: 36px 18px 50px;
+        }
+
+        .wrapper {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .hero-header {
+            background: linear-gradient(125deg, #0b1f3a 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 34px 32px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(11, 31, 58, 0.24);
+            margin-bottom: 26px;
+        }
+
+        .hero-header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero-header h1 {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .hero-header p {
+            color: #dbeafe;
+            font-size: 0.98rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 30px 32px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+            margin-bottom: 28px;
+        }
+
+        fieldset {
+            border: none;
+        }
+
+        legend {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0b1f3a;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 22px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label.field-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #f8fafc;
+            color: #0f172a;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+        }
+
+        .gender-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .gender-option {
+            position: relative;
+        }
+
+        .gender-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gender-option span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-weight: 600;
+            font-size: 0.93rem;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .gender-option input:checked + span {
+            background: #eff6ff;
+            border-color: #2563eb;
+            color: #1d4ed8;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .gender-option input:focus-visible + span {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        .actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background: linear-gradient(125deg, #1d4ed8, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .status-msg {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #166534;
+            font-weight: 600;
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .status-msg.show {
+            display: block;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .table-header h2 {
+            font-size: 1.3rem;
+            color: #0b1f3a;
+        }
+
+        .count-pill {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+        }
+
+        thead th {
+            background: #0b1f3a;
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .student-cell {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            flex-shrink: 0;
+        }
+
+        .avatar.alt {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        }
+
+        .avatar.pink {
+            background: linear-gradient(135deg, #0d9488, #10b981);
+        }
+
+        .roll-chip {
+            font-family: "Courier New", monospace;
+            font-weight: 700;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            color: #1e293b;
+            font-size: 0.88rem;
+        }
+
+        .course-chip {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .course-chip.nursing {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .card, .hero-header {
+                padding: 24px 20px;
+            }
+            .form-grid, .gender-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="hero-header">
+            <span class="badge">Practical 2 &bull; Advanced HTML Form</span>
+            <h1>Student Registration Portal</h1>
+            <p>Rungta International Skills University &bull; Fill out the form below to enroll</p>
+        </header>
+
+        <section class="card">
+            <form id="registrationForm">
+                <fieldset>
+                    <legend>Personal &amp; Academic Details</legend>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="field-label" for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="e.g. Shubham Kumar Singh" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label" for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="e.g. shubham7091418555@gmail.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="10-digit number (e.g. 7091418555)" pattern="[0-9]{10}" title="Enter a valid 10-digit mobile number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label" for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <span class="field-label">Gender</span>
+                            <div class="gender-grid">
+                                <label class="gender-option">
+                                    <input type="radio" name="gender" value="Male" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="gender-option">
+                                    <input type="radio" name="gender" value="Female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="gender-option">
+                                    <input type="radio" name="gender" value="Other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="field-label" for="course">Select Course</label>
+                            <select id="course" name="course" required>
+                                <option value="">-- Choose a Course --</option>
+                                <option value="B.Tech CSE (AI & ML)">B.Tech CSE (AI &amp; ML)</option>
+                                <option value="B.Tech CSE">B.Tech CSE</option>
+                                <option value="BCA">BCA (Computer Applications)</option>
+                                <option value="GNM Nursing">GNM Nursing</option>
+                                <option value="ADCA">ADCA</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-submit">Register Student</button>
+                        <button type="reset" class="btn btn-reset">Clear Form</button>
+                    </div>
+
+                    <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Registered Students Table -->
+        <section class="card">
+            <div class="table-header">
+                <h2>Registered Students</h2>
+                <span class="count-pill" id="studentCount">3 Students</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Course</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <div class="student-cell">
+                                    <span class="avatar">SK</span>
+                                    <span>Shubham Kumar Singh</span>
+                                </div>
+                            </td>
+                            <td><span class="roll-chip">00346</span></td>
+                            <td><span class="course-chip">B.Tech CSE (AI &amp; ML)</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <div class="student-cell">
+                                    <span class="avatar alt">SA</span>
+                                    <span>Saurabh</span>
+                                </div>
+                            </td>
+                            <td><span class="roll-chip">00346</span></td>
+                            <td><span class="course-chip">B.Tech CSE (AI &amp; ML)</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <div class="student-cell">
+                                    <span class="avatar pink">PS</span>
+                                    <span>Pushpa Singh</span>
+                                </div>
+                            </td>
+                            <td><span class="roll-chip">16</span></td>
+                            <td><span class="course-chip nursing">GNM Nursing</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            Submitted by Shubham Kumar Singh &bull; B.Tech CSE (AI &amp; ML)
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const tbody = document.getElementById("studentTableBody");
+        const statusMsg = document.getElementById("statusMsg");
+        const studentCount = document.getElementById("studentCount");
+
+        function getInitials(name) {
+            return name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((part) => part[0].toUpperCase())
+                .join("");
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const name = document.getElementById("fullname").value.trim();
+            const course = document.getElementById("course").value;
+            const nextNo = tbody.rows.length + 1;
+            const newRoll = String(346 + nextNo).padStart(5, "0");
+
+            const tr = document.createElement("tr");
+            const tdNo = document.createElement("td");
+            tdNo.textContent = nextNo;
+
+            const tdName = document.createElement("td");
+            const wrap = document.createElement("div");
+            wrap.className = "student-cell";
+            const av = document.createElement("span");
+            av.className = "avatar alt";
+            av.textContent = getInitials(name);
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = name;
+            wrap.append(av, nameSpan);
+            tdName.appendChild(wrap);
+
+            const tdRoll = document.createElement("td");
+            const rollSpan = document.createElement("span");
+            rollSpan.className = "roll-chip";
+            rollSpan.textContent = newRoll;
+            tdRoll.appendChild(rollSpan);
+
+            const tdCourse = document.createElement("td");
+            const courseSpan = document.createElement("span");
+            courseSpan.className = course === "GNM Nursing" ? "course-chip nursing" : "course-chip";
+            courseSpan.textContent = course;
+            tdCourse.appendChild(courseSpan);
+
+            tr.append(tdNo, tdName, tdRoll, tdCourse);
+            tbody.appendChild(tr);
+
+            studentCount.textContent = `${tbody.rows.length} Students`;
+            statusMsg.textContent = `Registration submitted! ${name} has been added to the table below (Roll No: ${newRoll}).`;
+            statusMsg.classList.add("show");
+            form.reset();
+        });
+    </script>
+</body>
+</html>

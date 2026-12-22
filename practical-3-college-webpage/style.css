@@ -1,0 +1,404 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.65;
+}
+
+/* Sticky Navigation with Hover Effects */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 25, 48, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #f59e0b;
+}
+
+.nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.4px;
+}
+
+.brand span {
+    color: #fbbf24;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    font-family: "Trebuchet MS", sans-serif;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.93rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+    background-color: #f59e0b;
+    color: #0b1930;
+    border-color: #fde68a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #0b1930 0%, #1e3a5f 55%, #0e7490 100%);
+    color: #ffffff;
+    padding: 72px 24px 0;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 780px;
+    margin: 0 auto 48px;
+}
+
+.eyebrow {
+    font-family: "Courier New", Courier, monospace;
+    display: inline-block;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(253, 230, 138, 0.4);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.8rem;
+    line-height: 1.18;
+    margin-bottom: 14px;
+}
+
+.hero-subtitle {
+    color: #dbeafe;
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+}
+
+.hero-cta {
+    display: inline-block;
+    background: #f59e0b;
+    color: #0b1930;
+    font-family: "Trebuchet MS", sans-serif;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hero-cta:hover {
+    background: #fbbf24;
+    transform: translateY(-2px);
+}
+
+/* Stats Strip */
+.stats-bar {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+}
+
+.stat-item {
+    padding: 20px 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-item strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    color: #fde68a;
+}
+
+.stat-item span {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+}
+
+/* Main Container */
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0284c7;
+    margin-bottom: 8px;
+}
+
+/* Welcome Card */
+.welcome-section {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-left: 7px solid #1e3a5f;
+    border-radius: 16px;
+    padding: 34px 36px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    margin-bottom: 52px;
+}
+
+.welcome-section h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    color: #0b1930;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: #334155;
+    font-size: 1.05rem;
+    max-width: 820px;
+}
+
+/* Courses Grid */
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    color: #0b1930;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.course-box {
+    padding: 28px 24px;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    background: #ffffff;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+}
+
+.course-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+}
+
+.course-box.aiml {
+    background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 42%);
+    border-color: #38bdf8;
+    border-top: 6px solid #0284c7;
+}
+
+.course-box.bca {
+    background: linear-gradient(180deg, #fef3c7 0%, #ffffff 42%);
+    border-color: #fbbf24;
+    border-top: 6px solid #d97706;
+}
+
+.course-box.nursing {
+    background: linear-gradient(180deg, #dcfce7 0%, #ffffff 42%);
+    border-color: #4ade80;
+    border-top: 6px solid #16a34a;
+}
+
+.course-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Courier New", monospace;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.aiml .course-icon { background: #0284c7; }
+.bca .course-icon { background: #d97706; }
+.nursing .course-icon { background: #16a34a; }
+
+.duration-pill {
+    display: inline-block;
+    font-family: "Courier New", monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0b1930;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.course-box h3 {
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 1.32rem;
+    color: #0b1930;
+    margin-bottom: 10px;
+}
+
+.course-box p {
+    color: #334155;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.course-points {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.course-points li {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+}
+
+/* Highlights Section */
+.highlights-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.highlight-card {
+    background: #0b1930;
+    color: #e2e8f0;
+    padding: 26px 24px;
+    border-radius: 16px;
+    border: 2px solid #1e3a5f;
+}
+
+.highlight-card h3 {
+    font-family: Georgia, serif;
+    color: #fbbf24;
+    font-size: 1.18rem;
+    margin-bottom: 8px;
+}
+
+.highlight-card p {
+    font-size: 0.93rem;
+    color: #cbd5e1;
+}
+
+/* Footer */
+.site-footer {
+    background: #071224;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 4px solid #f59e0b;
+    font-size: 0.92rem;
+}
+
+.footer-brand {
+    font-family: Georgia, serif;
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.footer-credit {
+    color: #64748b;
+    font-size: 0.84rem;
+    margin-top: 6px;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+    .course-grid,
+    .highlights-section {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 2.1rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .nav-inner {
+        justify-content: center;
+    }
+
+    .welcome-section {
+        padding: 24px 20px;
+    }
+}

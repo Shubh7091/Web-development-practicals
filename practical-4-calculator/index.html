@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Studio | JavaScript Practical</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <main class="app-shell">
+        <!-- Calculator Panel -->
+        <section class="calc-card">
+            <header class="calc-header">
+                <span class="chip">Practical 4 &bull; JS</span>
+                <h1>Simple Calculator</h1>
+                <p>Enter two numbers and pick an operation</p>
+            </header>
+
+            <!-- Display Screen -->
+            <div class="display-screen" id="resultBox" aria-live="polite">
+                <span class="display-expression" id="resultDetail">Ready to calculate</span>
+                <div class="display-value" id="resultValue">0</div>
+            </div>
+
+            <!-- Inputs + Swap -->
+            <div class="inputs-row">
+                <div class="input-group">
+                    <label for="num1">First Number</label>
+                    <input type="number" id="num1" placeholder="e.g. 24" step="any">
+                </div>
+
+                <button type="button" class="swap-btn" id="swapBtn" title="Swap numbers" aria-label="Swap numbers">&#8644;</button>
+
+                <div class="input-group">
+                    <label for="num2">Second Number</label>
+                    <input type="number" id="num2" placeholder="e.g. 6" step="any">
+                </div>
+            </div>
+
+            <!-- Operation Buttons -->
+            <div class="ops-grid">
+                <button type="button" class="op-btn add" data-op="add">
+                    <span class="op-symbol">+</span>
+                    <span>Add</span>
+                </button>
+                <button type="button" class="op-btn sub" data-op="subtract">
+                    <span class="op-symbol">&minus;</span>
+                    <span>Subtract</span>
+                </button>
+                <button type="button" class="op-btn mul" data-op="multiply">
+                    <span class="op-symbol">&times;</span>
+                    <span>Multiply</span>
+                </button>
+                <button type="button" class="op-btn div" data-op="divide">
+                    <span class="op-symbol">&divide;</span>
+                    <span>Divide</span>
+                </button>
+            </div>
+
+            <button type="button" class="clear-btn" id="clearBtn">Clear Inputs &amp; Result</button>
+        </section>
+
+        <!-- History Panel -->
+        <aside class="history-card">
+            <div class="history-header">
+                <h2>Recent History</h2>
+                <button type="button" class="clear-history-btn" id="clearHistoryBtn">Clear</button>
+            </div>
+            <ul class="history-list" id="historyList">
+                <li class="history-empty">Your calculations will appear here.</li>
+            </ul>
+            <p class="credit">Made by Shubham Kumar Singh</p>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

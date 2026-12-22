@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Kumar Singh | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Glows -->
+    <div class="ambient ambient-1" aria-hidden="true"></div>
+    <div class="ambient ambient-2" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="#home" class="brand">SKS<span>.</span></a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                &#9776;
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch theme">
+                        Light Mode
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home / Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        B.Tech CSE (AI &amp; ML) &bull; 1st Year
+                    </div>
+
+                    <h1>
+                        Hi, I'm <br>
+                        <span class="gradient-text">Shubham Kumar Singh</span>
+                    </h1>
+
+                    <p class="typing-line">
+                        <span id="typedText">Python Programmer</span><span class="cursor">|</span>
+                    </p>
+
+                    <p class="hero-intro">
+                        First-year Computer Science student at Rungta International Skills University,
+                        building creative projects with Python, AI/ML, and modern web technologies.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-primary" id="welcomeBtn">Say Hello</button>
+                        <a href="#projects" class="btn btn-secondary">Explore Projects</a>
+                    </div>
+
+                    <div class="welcome-banner" id="welcomeMessage" role="status" aria-live="polite" hidden></div>
+
+                    <div class="social-row">
+                        <a href="https://github.com/Shubh7091" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/shubham-kumar-singh-5347bb427/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        </a>
+                        <a href="mailto:shubham7091418555@gmail.com" aria-label="Email" title="Email">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="photo-ring">
+                        <div class="photo-inner">
+                            <img src="profile.jpg" alt="Portrait of Shubham Kumar Singh">
+                        </div>
+                    </div>
+                    <div class="floating-badge badge-top">
+                        <span class="badge-dot blue"></span> Python &amp; Pygame
+                    </div>
+                    <div class="floating-badge badge-bottom">
+                        <span class="badge-dot cyan"></span> AI &amp; ML Track
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="section reveal">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Who I Am</span>
+                    <h2>About Me</h2>
+                </div>
+
+                <div class="about-bento">
+                    <div class="glass-card about-bio">
+                        <p>
+                            Hi, I'm <strong>Shubham Kumar Singh</strong>, a first-year B.Tech Computer Science and
+                            Engineering student specializing in Artificial Intelligence and Machine Learning at
+                            <strong>Rungta International Skills University</strong>. I'm passionate about Python
+                            programming, AI/ML, and web development. I enjoy learning new technologies and
+                            building creative projects.
+                        </p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="glass-card stat-box">
+                            <span class="stat-num">2026&ndash;30</span>
+                            <span class="stat-lbl">B.Tech Tenure</span>
+                        </div>
+                        <div class="glass-card stat-box">
+                            <span class="stat-num">6+</span>
+                            <span class="stat-lbl">Core Skills</span>
+                        </div>
+                        <div class="glass-card stat-box">
+                            <span class="stat-num">ADCA</span>
+                            <span class="stat-lbl">ICERT Delhi</span>
+                        </div>
+                        <div class="glass-card stat-box">
+                            <span class="stat-num">Durg</span>
+                            <span class="stat-lbl">Chhattisgarh, IN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section section-alt reveal">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Academic Journey</span>
+                    <h2>Education</h2>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-card glass-card">
+                        <span class="timeline-dot active-dot"></span>
+                        <span class="edu-badge pursuing">2026 &ndash; 2030 &bull; Currently Pursuing</span>
+                        <h3>B.Tech &ndash; Computer Science &amp; Engineering (AI &amp; ML)</h3>
+                        <p>Rungta International Skills University, Bhilai, Chhattisgarh</p>
+                    </article>
+
+                    <article class="timeline-card glass-card">
+                        <span class="timeline-dot"></span>
+                        <span class="edu-badge done">Completed</span>
+                        <h3>Advance Diploma in Computer Application (ADCA)</h3>
+                        <p>ICERT, Delhi</p>
+                    </article>
+
+                    <article class="timeline-card glass-card">
+                        <span class="timeline-dot"></span>
+                        <span class="edu-badge done">Completed</span>
+                        <h3>Class 12th &ndash; Science Stream</h3>
+                        <p>Higher Secondary Education</p>
+                    </article>
+
+                    <article class="timeline-card glass-card">
+                        <span class="timeline-dot"></span>
+                        <span class="edu-badge done">Completed</span>
+                        <h3>Class 10th &ndash; Secondary Education</h3>
+                        <p>Secondary School Education</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section reveal">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Capabilities</span>
+                    <h2>Skills</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="glass-card skill-card">
+                        <div class="skill-top">
+                            <span class="skill-icon">Py</span>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                        <h3>Python Programming</h3>
+                        <p>Logic building, scripting, and 2D game development using Pygame.</p>
+                        <div class="progress-track"><div class="progress-fill" data-width="85%"></div></div>
+                    </div>
+
+                    <div class="glass-card skill-card">
+                        <div class="skill-top">
+                            <span class="skill-icon">&lt;/&gt;</span>
+                            <span class="skill-pct">80%</span>
+                        </div>
+                        <h3>HTML &amp; CSS</h3>
+                        <p>Responsive layouts, semantic markup, Flexbox, Grid, and modern styling.</p>
+                        <div class="progress-track"><div class="progress-fill" data-width="80%"></div></div>
+                    </div>
+
+                    <div class="glass-card skill-card">
+                        <div class="skill-top">
+                            <span class="skill-icon">MS</span>
+                            <span class="skill-pct">90%</span>
+                        </div>
+                        <h3>Microsoft Office</h3>
+                        <p>Documents, spreadsheets, slide decks, and academic formatting.</p>
+                        <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
+                    </div>
+
+                    <div class="glass-card skill-card">
+                        <div class="skill-top">
+                            <span class="skill-icon">Ps</span>
+                            <span class="skill-pct">78%</span>
+                        </div>
+                        <h3>Adobe Photoshop</h3>
+                        <p>Photo editing, poster design, color grading, and crisp graphics.</p>
+                        <div class="progress-track"><div class="progress-fill" data-width="78%"></div></div>
+                    </div>
+
+                    <div class="glass-card skill-card">
+                        <div class="skill-top">
+                            <span class="skill-icon">PC</span>
+                            <span class="skill-pct">92%</span>
+                        </div>
+                        <h3>Computer Operations</h3>
+                        <p>Strong command over Windows workflows, software setup, and productivity.</p>
+                        <div class="progress-track"><div class="progress-fill" data-width="92%"></div></div>
+                    </div>
+
+                    <div class="glass-card skill-card">
+                        <div class="skill-top">
+                            <span class="skill-icon">&#9881;</span>
+                            <span class="skill-pct">82%</span>
+                        </div>
+                        <h3>Problem Solving</h3>
+                        <p>Breaking complex tasks into clean, logical, step-by-step solutions.</p>
+                        <div class="progress-track"><div class="progress-fill" data-width="82%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section section-alt reveal">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Featured Build</span>
+                    <h2>Projects</h2>
+                </div>
+
+                <article class="project-showcase glass-card">
+                    <div class="project-art" aria-hidden="true">
+                        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bgSpace" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#050b18"/>
+                                    <stop offset="55%" stop-color="#0f2347"/>
+                                    <stop offset="100%" stop-color="#1e1b4b"/>
+                                </linearGradient>
+                                <radialGradient id="nebula" cx="72%" cy="35%" r="42%">
+                                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+                                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                                </radialGradient>
+                                <radialGradient id="nebula2" cx="25%" cy="70%" r="36%">
+                                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="460" height="300" rx="16" fill="url(#bgSpace)"/>
+                            <rect width="460" height="300" rx="16" fill="url(#nebula)"/>
+                            <rect width="460" height="300" rx="16" fill="url(#nebula2)"/>
+                            <!-- Stars -->
+                            <circle cx="48" cy="52" r="2" fill="#e2e8f0"/>
+                            <circle cx="130" cy="36" r="1.4" fill="#93c5fd"/>
+                            <circle cx="230" cy="28" r="1.8" fill="#ffffff"/>
+                            <circle cx="345" cy="42" r="2" fill="#e2e8f0"/>
+                            <circle cx="412" cy="70" r="1.6" fill="#7dd3fc"/>
+                            <circle cx="66" cy="185" r="1.5" fill="#cbd5e1"/>
+                            <circle cx="395" cy="215" r="2" fill="#93c5fd"/>
+                            <circle cx="310" cy="175" r="1.3" fill="#e2e8f0"/>
+                            <!-- HUD -->
+                            <rect x="18" y="16" width="132" height="28" rx="8" fill="#0f172a" fill-opacity="0.7" stroke="#38bdf8" stroke-opacity="0.45"/>
+                            <text x="30" y="35" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">SCORE: 0420</text>
+                            <rect x="348" y="16" width="94" height="28" rx="8" fill="#0f172a" fill-opacity="0.7" stroke="#f43f5e" stroke-opacity="0.45"/>
+                            <text x="361" y="35" fill="#fda4af" font-family="monospace" font-size="13" font-weight="bold">HP: &#9829;&#9829;&#9829;</text>
+                            <!-- Enemy Fleet -->
+                            <g transform="translate(88, 74)">
+                                <polygon points="0,14 14,0 32,0 46,14 38,28 8,28" fill="#fb7185"/>
+                                <rect x="12" y="10" width="7" height="7" rx="1.5" fill="#050b18"/>
+                                <rect x="27" y="10" width="7" height="7" rx="1.5" fill="#050b18"/>
+                            </g>
+                            <g transform="translate(206, 60)">
+                                <polygon points="0,14 14,0 32,0 46,14 38,28 8,28" fill="#f59e0b"/>
+                                <rect x="12" y="10" width="7" height="7" rx="1.5" fill="#050b18"/>
+                                <rect x="27" y="10" width="7" height="7" rx="1.5" fill="#050b18"/>
+                            </g>
+                            <g transform="translate(324, 82)">
+                                <polygon points="0,14 14,0 32,0 46,14 38,28 8,28" fill="#a855f7"/>
+                                <rect x="12" y="10" width="7" height="7" rx="1.5" fill="#050b18"/>
+                                <rect x="27" y="10" width="7" height="7" rx="1.5" fill="#050b18"/>
+                            </g>
+                            <!-- Lasers -->
+                            <rect x="226" y="120" width="6" height="28" rx="3" fill="#fde047"/>
+                            <rect x="226" y="164" width="6" height="24" rx="3" fill="#38bdf8" opacity="0.9"/>
+                            <!-- Engine glow -->
+                            <ellipse cx="229" cy="264" rx="14" ry="8" fill="#f97316" opacity="0.8"/>
+                            <!-- Player Ship -->
+                            <g transform="translate(195, 206)">
+                                <polygon points="34,0 68,52 44,44 34,58 24,44 0,52" fill="#38bdf8"/>
+                                <polygon points="34,12 46,36 22,36" fill="#e0f2fe"/>
+                                <polygon points="34,20 40,32 28,32" fill="#0284c7"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="tag-list">
+                            <span>Python</span>
+                            <span>Pygame</span>
+                            <span>2D Arcade</span>
+                        </div>
+                        <h3>Python Space Shooter Game</h3>
+                        <p>
+                            A 2D shooting game developed using Python and Pygame. Includes smooth
+                            player movement, dynamic enemy spawning, bullet firing, and a live
+                            scoring system.
+                        </p>
+                        <ul class="check-list">
+                            <li>Responsive player spaceship movement controls</li>
+                            <li>Random enemy spawning &amp; collision detection</li>
+                            <li>Bullet projectiles with real-time score counter</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="https://github.com/Shubh7091" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                            <button type="button" class="btn btn-secondary" id="openProjectModal">Project Details</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section reveal">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Let's Connect</span>
+                    <h2>Contact</h2>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-info-grid">
+                        <div class="glass-card info-tile">
+                            <span class="info-label">Name</span>
+                            <p>Shubham Kumar Singh</p>
+                        </div>
+                        <div class="glass-card info-tile">
+                            <span class="info-label">Location</span>
+                            <p>Durg, Chhattisgarh, India</p>
+                        </div>
+                        <div class="glass-card info-tile">
+                            <span class="info-label">Email</span>
+                            <p><a href="mailto:shubham7091418555@gmail.com">shubham7091418555@gmail.com</a></p>
+                            <button type="button" class="mini-btn" id="copyEmailBtn">Copy Email</button>
+                        </div>
+                        <div class="glass-card info-tile">
+                            <span class="info-label">Mobile No.</span>
+                            <p><a href="tel:+917091418555">+91 7091418555</a></p>
+                        </div>
+                        <div class="glass-card info-tile">
+                            <span class="info-label">LinkedIn</span>
+                            <p><a href="https://www.linkedin.com/in/shubham-kumar-singh-5347bb427/" target="_blank" rel="noopener noreferrer">linkedin.com/in/shubham-kumar-singh-5347bb427/</a></p>
+                        </div>
+                        <div class="glass-card info-tile">
+                            <span class="info-label">GitHub</span>
+                            <p><a href="https://github.com/Shubh7091" target="_blank" rel="noopener noreferrer">github.com/Shubh7091</a></p>
+                        </div>
+                    </div>
+
+                    <form class="glass-card contact-form" id="contactForm">
+                        <h3>Send a Quick Message</h3>
+                        <div class="field">
+                            <label for="senderName">Your Name</label>
+                            <input type="text" id="senderName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="field">
+                            <label for="senderEmail">Your Email</label>
+                            <input type="email" id="senderEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="senderMsg">Message</label>
+                            <textarea id="senderMsg" rows="4" placeholder="Say hello or share an idea..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Details Modal -->
+    <div class="modal-backdrop" id="projectModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close modal">&times;</button>
+            <span class="section-tag">Project Overview</span>
+            <h3 id="modalTitle">Python Space Shooter Game</h3>
+            <p>
+                Built using Python and the Pygame library, this classic 2D arcade shooter challenges
+                players to pilot a spaceship, dodge incoming enemies, fire laser bullets, and beat
+                their high score.
+            </p>
+            <ul class="check-list">
+                <li><strong>Tech Stack:</strong> Python, Pygame</li>
+                <li><strong>Core Systems:</strong> Game loop, keyboard input, sprite collision, scoring</li>
+                <li><strong>GitHub:</strong> <a href="https://github.com/Shubh7091" target="_blank" rel="noopener noreferrer">github.com/Shubh7091</a></li>
+            </ul>
+            <button type="button" class="btn btn-primary" id="modalDoneBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Shubham Kumar Singh &bull; Built with HTML, CSS &amp; JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
